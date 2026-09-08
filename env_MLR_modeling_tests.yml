@@ -1,0 +1,14 @@
+name: loo-mlr-modeling
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python>=3.10
+  - pandas
+  - numpy
+  - scikit-learn
+  - matplotlib
+  - joblib
+  - openpyxl        # required by pandas to read .xlsx files
+  - jupyterlab
+  - ipykernel
