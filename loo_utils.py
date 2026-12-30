@@ -540,7 +540,7 @@ def plot_pooled_parity(y_measured_all: list, y_predicted_all: list, y_train_full
     y_predicted_all = np.array(y_predicted_all)
 
     if y_train_full is not None:
-        pooled_r2 = mlr_utils.external_r2(y_predicted_all, y_measured_all, np.array(y_train_full))
+        pooled_r2 = mlr_utils.external_r2(y_measured_all, y_predicted_all, np.array(y_train_full))
     else:
         pooled_r2 = metrics.r2_score(y_measured_all, y_predicted_all)
     pooled_mae = metrics.mean_absolute_error(y_measured_all, y_predicted_all)

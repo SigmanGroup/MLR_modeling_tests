@@ -69,7 +69,8 @@ from random vectors held constant within the same groups.
 
 ## The `RUN_EXPENSIVE_NESTED` toggle
 
-`False` by default. Everything else runs top to bottom in a few minutes.
+True in the committed notebook, so the saved outputs include the nested results; 
+set it to False to skip this section (runs for about 4h in a local machine).
 
 Nested selection reruns the entire stepwise and collinearity search separately for every fold —
 13 catalysts and 6 substrates across two responses, 38 full searches. At the real candidate pool
