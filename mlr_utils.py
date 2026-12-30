@@ -353,10 +353,22 @@ def get_r2(y_test_measured,y_test_predicted,y_train,type:str):
 
     return(r2)
 
-def external_r2(y_test_measured,y_test_predicted,y_train):
-    """Calculates the external R2 pred as described:
-    https://pdfs.semanticscholar.org/4eb2/5ff5a87f2fd6789c5b9954eddddfd1c59dab.pdf"""
+def external_r2(y_test_measured, y_test_predicted, y_train):
+    """External (predictive) R2, Q2_F1:  1 - sum((pred - meas)^2) / sum((meas - mean(y_train))^2)
 
+    https://pdfs.semanticscholar.org/4eb2/5ff5a87f2fd6789c5b9954eddddfd1c59dab.pdf
+
+    ARGUMENT ORDER MATTERS: (MEASURED, PREDICTED, TRAIN). Swapping the first two does not raise an
+    error; the denominator silently becomes the spread of the predictions instead of the spread of
+    the measured values. Prefer keyword arguments at call sites:
+        external_r2(y_test_measured=y_m, y_test_predicted=y_p, y_train=y_tr)
+
+    The baseline is the mean of y_train. When the pooled held-out points cover the whole data set
+    and y_train is the full response column, this equals sklearn.metrics.r2_score(measured, predicted).
+    R2 < 0 means the model does worse than always predicting mean(y_train).
+    """
+    y_test_measured = np.asarray(y_test_measured, dtype=float)
+    y_test_predicted = np.asarray(y_test_predicted, dtype=float)
     y_residual = y_test_predicted - y_test_measured
     SS_residual = np.sum(y_residual**2)
     y_varience = y_test_measured - np.mean(y_train)
